@@ -50,7 +50,7 @@ the numbers above reproduce.
    availability, superhost, instant-bookable, `n_amenities` engineered from the amenities list) + `city`, `room_type`.
    Price-derived columns (`estimated_revenue_l365d`, `price_quote_*`) are excluded as target leakage.
 4. **Target:** `log1p(price_usd)` to tame the right skew; metrics are reported back in dollars.
-5. **Preprocessing (inside a Pipeline, fit on train only):** median imputation + standard scaling; one-hot for categoricals.
+5. **Preprocessing (inside a Pipeline, fit on train only):** median imputation + standard scaling; one-hot for categoricals.                  
 6. **Models:** Linear, Ridge, Lasso, KNN, SVR, Random Forest, XGBoost; then a weighted Voting ensemble and a
    Stacking ensemble (Ridge meta-model over out-of-fold RF + XGB predictions).
 7. **Split:** 80/20, stratified by city.
